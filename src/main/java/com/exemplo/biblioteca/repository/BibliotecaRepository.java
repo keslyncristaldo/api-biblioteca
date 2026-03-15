@@ -49,6 +49,14 @@ public class BibliotecaRepository {
                 .toList();
     }
 
+    // 🔹 NOVO MÉTODO
+    public List<Livro> findByAutor(String autor) {
+        String termo = autor.toLowerCase();
+        return livros.stream()
+                .filter(livro -> livro.getAutor() != null && livro.getAutor().toLowerCase().contains(termo))
+                .toList();
+    }
+
     public void deleteById(Long id) {
         livros.removeIf(livro -> livro.getId().equals(id));
     }

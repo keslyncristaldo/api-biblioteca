@@ -48,6 +48,14 @@ public class BibliotecaService {
         return bibliotecaRepository.findByTitulo(titulo);
     }
 
+    // 🔹 NOVA FUNCIONALIDADE
+    public List<Livro> buscarPorAutor(String autor) {
+        if (autor == null || autor.isBlank()) {
+            throw new ResponseStatusException(BAD_REQUEST, "Parâmetro autor é obrigatório");
+        }
+        return bibliotecaRepository.findByAutor(autor);
+    }
+
     public void removerLivro(Long id) {
         buscarPorId(id);
         bibliotecaRepository.deleteById(id);
